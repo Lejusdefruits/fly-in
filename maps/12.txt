@@ -1,0 +1,23 @@
+nb_drones: 10
+start_hub: Start 0 0 [color=green]
+end_hub: End 10 10 [color=red]
+hub: S1 5 0
+hub: S2 10 0
+hub: S3 10 5
+hub: S4 5 5 [zone=restricted]
+hub: S5 5 2
+hub: S6 8 2
+hub: S7 8 8
+hub: S8 2 8
+hub: S9 2 2
+connection: Start-S1
+connection: S1-S2
+connection: S2-S3
+connection: S3-S4
+connection: S4-End
+connection: Start-S9
+connection: S9-S8
+connection: S8-S7
+connection: S7-S6
+connection: S6-S5
+connection: S5-S4

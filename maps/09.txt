@@ -1,0 +1,60 @@
+nb_drones: 25
+start_hub: Depot 5 5 [color=green]
+end_hub: HQ 45 45 [color=red]
+hub: N1_1 15 5
+hub: N2_1 25 5
+hub: N3_1 35 5
+hub: N0_2 5 15
+hub: N1_2 15 15 [zone=restricted color=orange]
+hub: N2_2 25 15
+hub: N3_2 35 15 [zone=priority color=yellow]
+hub: N4_2 45 15
+hub: N0_3 5 25
+hub: N1_3 15 25
+hub: N2_3 25 25 [max_drones=5]
+hub: N3_3 35 25
+hub: N4_3 45 25
+hub: N0_4 5 35
+hub: N1_4 15 35 [zone=priority color=yellow]
+hub: N2_4 25 35
+hub: N3_4 35 35 [zone=restricted color=orange]
+hub: N4_4 45 35
+hub: N1_5 15 45
+hub: N2_5 25 45
+hub: N3_5 35 45
+connection: Depot-N1_1
+connection: N1_1-N2_1
+connection: N2_1-N3_1
+connection: N0_2-N1_2
+connection: N1_2-N2_2
+connection: N2_2-N3_2
+connection: N3_2-N4_2
+connection: N0_3-N1_3
+connection: N1_3-N2_3
+connection: N2_3-N3_3
+connection: N3_3-N4_3
+connection: N0_4-N1_4
+connection: N1_4-N2_4
+connection: N2_4-N3_4
+connection: N3_4-N4_4
+connection: N1_5-N2_5
+connection: N2_5-N3_5
+connection: N3_5-HQ
+connection: Depot-N0_2
+connection: N0_2-N0_3
+connection: N0_3-N0_4
+connection: N1_1-N1_2
+connection: N1_2-N1_3
+connection: N1_3-N1_4
+connection: N1_4-N1_5
+connection: N2_1-N2_2
+connection: N2_2-N2_3
+connection: N2_3-N2_4
+connection: N2_4-N2_5
+connection: N3_1-N3_2
+connection: N3_2-N3_3
+connection: N3_3-N3_4
+connection: N3_4-N3_5
+connection: N4_2-N4_3
+connection: N4_3-N4_4
+connection: N4_4-HQ

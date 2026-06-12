@@ -1,0 +1,35 @@
+nb_drones: 30
+start_hub: Root 5 25 [color=green]
+end_hub: Apex 55 25 [color=red]
+hub: L1_A 15 10
+hub: L1_B 15 25 [max_drones=5]
+hub: L1_C 15 40
+hub: L2_A1 25 5 [zone=restricted]
+hub: L2_A2 25 15
+hub: L2_B1 25 20
+hub: L2_B2 25 30
+hub: L2_C1 25 35
+hub: L2_C2 25 45 [zone=restricted]
+hub: L3_Top 35 10 [max_drones=2]
+hub: L3_Mid 35 25 [max_drones=2]
+hub: L3_Bot 35 40 [max_drones=2]
+hub: L4_Pre 45 25 [max_drones=10]
+connection: Root-L1_A
+connection: Root-L1_B
+connection: Root-L1_C
+connection: L1_A-L2_A1
+connection: L1_A-L2_A2
+connection: L1_B-L2_B1
+connection: L1_B-L2_B2
+connection: L1_C-L2_C1
+connection: L1_C-L2_C2
+connection: L2_A1-L3_Top
+connection: L2_A2-L3_Top
+connection: L2_B1-L3_Mid
+connection: L2_B2-L3_Mid
+connection: L2_C1-L3_Bot
+connection: L2_C2-L3_Bot
+connection: L3_Top-L4_Pre
+connection: L3_Mid-L4_Pre
+connection: L3_Bot-L4_Pre
+connection: L4_Pre-Apex [max_link_capacity=5]

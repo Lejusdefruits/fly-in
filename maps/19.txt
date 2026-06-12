@@ -1,0 +1,90 @@
+nb_drones: 60
+start_hub: Event_Horizon 0 0 [color=cyan max_drones=60]
+
+# --- THE DECEPTION LAYER (TOP) --- 
+hub: Mirage_Alpha 10 8 [zone=priority color=gold max_drones=5]
+hub: Mirage_Beta 20 8 [zone=priority color=gold max_drones=5]
+hub: Mirage_Gamma 30 8 [zone=priority color=gold max_drones=5]
+hub: Dead_End_1 40 16 [color=black max_drones=10]
+hub: Dead_End_2 50 16 [color=black max_drones=10]
+
+connection: Event_Horizon-Mirage_Alpha
+connection: Mirage_Alpha-Mirage_Beta
+connection: Mirage_Beta-Mirage_Gamma
+connection: Mirage_Gamma-Dead_End_1
+connection: Dead_End_1-Dead_End_2
+
+# --- THE TRENCHES (MIDDLE - Restricted Pipeline) ---
+hub: Trench_1 10 0 [zone=restricted color=darkred max_drones=3]
+hub: Trench_2 20 0 [zone=restricted color=darkred max_drones=3]
+hub: Trench_3 30 0 [zone=restricted color=darkred max_drones=3]
+hub: Sector_Block 37 0 [zone=blocked color=black]
+hub: Trench_4 44 0 [zone=restricted color=darkred max_drones=3]
+
+connection: Event_Horizon-Trench_1
+connection: Trench_1-Trench_2
+connection: Trench_2-Trench_3
+connection: Trench_3-Sector_Block
+connection: Sector_Block-Trench_4
+
+# --- THE QUANTUM FLUX (BOTTOM - Complex Maze) ---
+hub: Flux_NodeA 10 -8 [max_drones=10]
+hub: Flux_NodeB 20 -8 [max_drones=10]
+hub: Flux_NodeC 30 -8 [max_drones=10]
+hub: Flux_NodeD 40 -8 [max_drones=10]
+
+hub: Sub_Flux1 15 -12 [max_drones=5]
+hub: Sub_Flux2 25 -12 [max_drones=5]
+hub: Sub_Flux3 35 -12 [max_drones=5]
+
+connection: Event_Horizon-Flux_NodeA
+connection: Flux_NodeA-Flux_NodeB [max_link_capacity=2]
+connection: Flux_NodeB-Flux_NodeC [max_link_capacity=2]
+connection: Flux_NodeC-Flux_NodeD [max_link_capacity=2]
+
+connection: Flux_NodeA-Sub_Flux1
+connection: Sub_Flux1-Flux_NodeB
+connection: Flux_NodeB-Sub_Flux2
+connection: Sub_Flux2-Flux_NodeC
+connection: Flux_NodeC-Sub_Flux3
+connection: Sub_Flux3-Flux_NodeD
+
+# --- THE OVERFLOW VALVES (Inter-layer shifting) ---
+hub: Valve_Up 34 4 [max_drones=1]
+hub: Valve_Down 34 -4 [max_drones=1]
+
+connection: Trench_3-Valve_Up [max_link_capacity=1]
+connection: Trench_3-Valve_Down [max_link_capacity=1]
+
+connection: Valve_Up-Mirage_Gamma
+connection: Valve_Down-Flux_NodeC
+
+hub: Return_Valve 38 4 [max_drones=1]
+connection: Mirage_Gamma-Return_Valve [max_link_capacity=1]
+connection: Return_Valve-Trench_4 [max_link_capacity=1]
+
+connection: Flux_NodeD-Trench_4
+
+# --- THE PINHOLE (Final Gateway) ---
+hub: Pinhole_Entry 50 0 [zone=priority color=yellow max_drones=10]
+hub: Pinhole_1 54 0 [color=red max_drones=1]
+hub: Pinhole_2 58 0 [color=red max_drones=1]
+
+connection: Trench_4-Pinhole_Entry
+connection: Pinhole_Entry-Pinhole_1 [max_link_capacity=1]
+connection: Pinhole_1-Pinhole_2 [max_link_capacity=1]
+
+# --- THE BYPASS (Slower alternative bypassing Pinhole) ---
+hub: Alt_Path1 46 -8 [max_drones=8]
+hub: Alt_Path2 52 -8 [max_drones=8]
+hub: Alt_Path3 58 -8 [max_drones=8]
+
+connection: Flux_NodeD-Alt_Path1
+connection: Alt_Path1-Alt_Path2
+connection: Alt_Path2-Alt_Path3
+
+# Convergence
+end_hub: Absolute_Zero 64 0 [color=magenta max_drones=60]
+
+connection: Pinhole_2-Absolute_Zero
+connection: Alt_Path3-Absolute_Zero

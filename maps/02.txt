@@ -1,0 +1,30 @@
+nb_drones: 40
+start_hub: Suburb 0 5 [color=green]
+end_hub: Downtown 20 5 [color=red]
+hub: Ave1 5 5 [max_drones=10 color=blue]
+hub: Ave2 10 5 [max_drones=10 color=blue]
+hub: Ave3 15 5 [max_drones=10 color=blue]
+hub: St1_N 5 2 [max_drones=2 zone=priority]
+hub: St2_N 10 2 [max_drones=2 zone=priority]
+hub: St3_N 15 2 [max_drones=2 zone=priority]
+hub: St1_S 5 8 [max_drones=2 zone=priority]
+hub: St2_S 10 8 [max_drones=2 zone=priority]
+hub: St3_S 15 8 [max_drones=2 zone=priority]
+connection: Suburb-Ave1 [max_link_capacity=5]
+connection: Ave1-Ave2 [max_link_capacity=5]
+connection: Ave2-Ave3 [max_link_capacity=5]
+connection: Ave3-Downtown [max_link_capacity=5]
+connection: Suburb-St1_N
+connection: St1_N-St2_N
+connection: St2_N-St3_N
+connection: St3_N-Downtown
+connection: Suburb-St1_S
+connection: St1_S-St2_S
+connection: St2_S-St3_S
+connection: St3_S-Downtown
+connection: Ave1-St1_N
+connection: Ave1-St1_S
+connection: Ave2-St2_N
+connection: Ave2-St2_S
+connection: Ave3-St3_N
+connection: Ave3-St3_S

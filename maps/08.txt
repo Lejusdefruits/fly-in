@@ -1,0 +1,27 @@
+nb_drones: 20
+start_hub: Alpha 0 10 [color=green]
+end_hub: Omega 50 10 [color=red]
+hub: A1 10 5
+hub: A2 20 5 [zone=restricted]
+hub: A3 30 5
+hub: A4 40 5 [zone=restricted]
+hub: B1 10 15 [zone=restricted]
+hub: B2 20 15
+hub: B3 30 15 [zone=restricted]
+hub: B4 40 15
+connection: Alpha-A1
+connection: Alpha-B1
+connection: A1-A2
+connection: A2-A3
+connection: A3-A4
+connection: A4-Omega
+connection: B1-B2
+connection: B2-B3
+connection: B3-B4
+connection: B4-Omega
+connection: A1-B2
+connection: B1-A2
+connection: A2-B3
+connection: B2-A3
+connection: A3-B4
+connection: B3-A4

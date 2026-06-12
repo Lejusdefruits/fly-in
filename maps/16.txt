@@ -1,0 +1,55 @@
+nb_drones: 50
+start_hub: S 0 0 [color=green]
+end_hub: E 50 50 [color=red]
+hub: R1C1 10 10 [zone=restricted]
+hub: R1C2 20 10
+hub: R1C3 30 10 [zone=restricted]
+hub: R1C4 40 10
+hub: R2C1 10 20
+hub: R2C2 20 20 [max_drones=1]
+hub: R2C3 30 20
+hub: R2C4 40 20 [zone=restricted]
+hub: R3C1 10 30 [zone=restricted]
+hub: R3C2 20 30
+hub: R3C3 30 30 [max_drones=1]
+hub: R3C4 40 30
+hub: R4C1 10 40
+hub: R4C2 20 40 [zone=restricted]
+hub: R4C3 30 40
+hub: R4C4 40 40 [zone=restricted]
+connection: S-R1C1
+connection: S-R2C1
+connection: S-R1C2
+connection: R4C4-E
+connection: R3C4-E
+connection: R4C3-E
+connection: R1C1-R1C2
+connection: R1C2-R1C3
+connection: R1C3-R1C4
+connection: R2C1-R2C2
+connection: R2C2-R2C3
+connection: R2C3-R2C4
+connection: R3C1-R3C2
+connection: R3C2-R3C3
+connection: R3C3-R3C4
+connection: R4C1-R4C2
+connection: R4C2-R4C3
+connection: R4C3-R4C4
+connection: R1C1-R2C1
+connection: R2C1-R3C1
+connection: R3C1-R4C1
+connection: R1C2-R2C2
+connection: R2C2-R3C2
+connection: R3C2-R4C2
+connection: R1C3-R2C3
+connection: R2C3-R3C3
+connection: R3C3-R4C3
+connection: R1C4-R2C4
+connection: R2C4-R3C4
+connection: R3C4-R4C4
+connection: R1C1-R2C2
+connection: R2C2-R3C3
+connection: R3C3-R4C4
+connection: R1C4-R2C3
+connection: R2C3-R3C2
+connection: R3C2-R4C1

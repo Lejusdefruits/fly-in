@@ -1,0 +1,21 @@
+nb_drones: 50
+start_hub: start 0 4 [color=green max_drones=50]
+hub: funnel_1 4 8 [zone=restricted max_drones=3]
+hub: funnel_2 4 0 [zone=restricted max_drones=3]
+hub: meat_grinder 8 4 [color=red max_drones=1]
+hub: expansion_1 12 8 [zone=priority max_drones=5]
+hub: expansion_2 12 0 [zone=priority max_drones=5]
+hub: false_exit_1 16 8 [zone=restricted max_drones=2]
+hub: false_exit_2 16 0 [zone=restricted max_drones=2]
+end_hub: true_exit 20 4 [color=blue max_drones=50]
+connection: start-funnel_1
+connection: start-funnel_2
+connection: funnel_1-meat_grinder [max_link_capacity=1]
+connection: funnel_2-meat_grinder [max_link_capacity=1]
+connection: meat_grinder-expansion_1 [max_link_capacity=2]
+connection: meat_grinder-expansion_2 [max_link_capacity=2]
+connection: expansion_1-false_exit_1
+connection: expansion_2-false_exit_2
+connection: false_exit_1-true_exit
+connection: false_exit_2-true_exit
+connection: false_exit_1-false_exit_2

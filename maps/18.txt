@@ -1,0 +1,20 @@
+nb_drones: 30
+start_hub: start 0 0 [color=green max_drones=30]
+hub: ring_1 2 2 [color=orange]
+hub: ring_2 4 4 [color=orange]
+hub: ring_3 6 2 [color=orange]
+hub: ring_4 4 0 [color=orange]
+hub: center_trap 4 2 [zone=priority color=gold max_drones=10]
+hub: exit_door 8 0 [zone=restricted max_drones=1]
+end_hub: destination 10 0 [color=blue max_drones=30]
+connection: start-ring_1
+connection: ring_1-ring_2
+connection: ring_2-ring_3
+connection: ring_3-ring_4
+connection: ring_4-ring_1
+connection: ring_1-center_trap
+connection: ring_2-center_trap
+connection: ring_3-center_trap
+connection: ring_4-center_trap
+connection: ring_3-exit_door
+connection: exit_door-destination

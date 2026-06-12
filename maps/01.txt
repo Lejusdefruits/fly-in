@@ -1,0 +1,13 @@
+nb_drones: 51
+start_hub: S 0 20 [color=green]
+end_hub: E 40 20 [color=red]
+hub: Fast1 20 20 [max_drones=1 color=cyan]
+hub: Slow1 10 35 [max_drones=5 color=blue]
+hub: Slow2 20 35 [max_drones=5 color=blue]
+hub: Slow3 30 35 [max_drones=5 color=blue]
+connection: S-Fast1 [max_link_capacity=1]
+connection: Fast1-E [max_link_capacity=1]
+connection: S-Slow1 [max_link_capacity=5]
+connection: Slow1-Slow2 [max_link_capacity=5]
+connection: Slow2-Slow3 [max_link_capacity=5]
+connection: Slow3-E [max_link_capacity=5]

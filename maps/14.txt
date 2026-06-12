@@ -1,0 +1,29 @@
+nb_drones: 25
+start_hub: Core 10 10 [color=green]
+end_hub: Exit 20 20 [color=red]
+hub: I1 10 8
+hub: I2 12 9
+hub: I3 12 11
+hub: I4 10 12
+hub: I5 8 11
+hub: I6 8 9
+hub: O1 10 6 [zone=restricted]
+hub: O2 14 8 [zone=restricted]
+hub: O3 14 12 [zone=restricted]
+hub: O4 10 14 [zone=restricted]
+hub: O5 6 12 [zone=restricted]
+hub: O6 6 8 [zone=restricted]
+connection: Core-I1
+connection: Core-I2
+connection: Core-I3
+connection: Core-I4
+connection: Core-I5
+connection: Core-I6
+connection: I1-O1
+connection: I2-O2
+connection: I3-O3
+connection: I4-O4
+connection: I5-O5
+connection: I6-O6
+connection: O3-Exit
+connection: O2-Exit
